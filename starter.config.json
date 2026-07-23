@@ -1,0 +1,5 @@
+{
+  "publicStarter": true,
+  "authoritativeDirectory": "knowledge/approved",
+  "sourceRegister": "source-register/sources.csv"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "nexius-sop-assistant-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first Codex Desktop starter for grounded SOP answers with citations and human control.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-kit.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

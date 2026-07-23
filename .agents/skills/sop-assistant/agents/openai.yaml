@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP Assistant"
+  short_description: "Grounded SOP answers with human control"
+  default_prompt: "Use $sop-assistant to answer my process question from approved company sources with citations."
+
+policy:
+  allow_implicit_invocation: true

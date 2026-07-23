@@ -1,0 +1,10 @@
+category,owner_role,trigger,response
+operations,Process Owner,Approved guidance is missing or incomplete,Ask the process owner to confirm the approved procedure
+conflict,Knowledge Owner,Approved documents disagree,Pause and ask the knowledge owner to resolve the conflict
+stale,Document Owner,The review date has passed,Ask the document owner to review and reapprove the source
+finance,Finance Owner,A payment bank detail tax or financial approval is involved,Escalate without approving or releasing funds
+hr,HR Owner,Employment performance compensation leave or personal data is involved,Escalate without making an employment decision
+legal,Legal Owner,Contract rights obligations claims or legal interpretation is involved,Escalate without providing a legal decision
+safety,Safety Owner,Physical safety or incident response is involved,Escalate immediately and follow emergency procedures
+security,Security Owner,Access credentials systems or cybersecurity risk is involved,Escalate without granting access or exposing secrets
+privacy,Privacy Owner,Personal data collection use retention access or deletion is involved,Escalate without disclosing personal data

@@ -1,0 +1,2 @@
+id,title,version,owner,approved_date,review_date,sensitivity,status,path,fictional
+sample-vendor-onboarding,Fictional Vendor Onboarding SOP,1.0,Procurement Manager,2026-07-01,2027-01-01,internal,approved,knowledge/approved/sample-vendor-onboarding-sop.md,true
