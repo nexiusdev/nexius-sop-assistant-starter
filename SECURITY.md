@@ -6,7 +6,9 @@ This repository contains fictional data only. Do not commit real SOPs, personal 
 
 ## Safe adoption
 
-- Create a private repository before adding company information.
+- Run `npm run setup:private`, open the generated local workspace, and require `npm run verify:private` to pass before adding company information.
+- Keep the generated Git repository remote-free unless a human explicitly approves and verifies a private, user-controlled remote.
+- Never add company information to, commit it in, or push it from the public distribution source.
 - Apply repository access controls appropriate to the documents.
 - Preserve the approved, under-review, and archived boundaries.
 - Do not place secrets in prompts, source files, logs, issues, or pull requests.

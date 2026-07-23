@@ -34,9 +34,39 @@ async function createFixture() {
   await mkdir(join(root, "knowledge", "under-review"), { recursive: true });
   await mkdir(join(root, "knowledge", "archived"), { recursive: true });
   await mkdir(join(root, ".agents", "skills", "sop-assistant"), { recursive: true });
+  await mkdir(join(root, "docs"), { recursive: true });
+  await mkdir(join(root, "scripts"), { recursive: true });
   await mkdir(join(root, "source-register"), { recursive: true });
   await mkdir(join(root, "templates"), { recursive: true });
-  await writeFile(join(root, "AGENTS.md"), "# Repository rules\n");
+  await mkdir(join(root, "tests"), { recursive: true });
+  await writeFile(
+    join(root, "AGENTS.md"),
+    "# Repository rules\nNever commit or push operational information to the public source. Run npm run verify:private first.\n",
+  );
+  await writeFile(
+    join(root, "README.md"),
+    "# Starter\n## Start in 10 minutes\nRun npm run setup:private and npm run verify:private to create a workspace with no Git remote.\n",
+  );
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "nexius-sop-assistant-starter",
+      version: "1.1.0",
+      scripts: {
+        "setup:private": "node scripts/create-private-workspace.mjs",
+        "verify:private": "node scripts/verify-private-workspace.mjs",
+        validate: "node scripts/validate-kit.mjs",
+        test: "node --test",
+      },
+      engines: { node: ">=20" },
+      license: "MIT",
+    }),
+  );
+  await writeFile(join(root, "docs", "private-installation.md"), "# Private installation\n");
+  await writeFile(join(root, "scripts", "create-private-workspace.mjs"), "// fixture\n");
+  await writeFile(join(root, "scripts", "private-workspace.mjs"), "// fixture\n");
+  await writeFile(join(root, "scripts", "verify-private-workspace.mjs"), "// fixture\n");
+  await writeFile(join(root, "tests", "private-workspace.test.mjs"), "// fixture\n");
   await writeFile(join(root, "starter.config.json"), JSON.stringify({ publicStarter: true }));
   await writeFile(join(root, "knowledge", "approved", "sample-sop.md"), validDocument);
   await writeFile(
@@ -46,7 +76,7 @@ async function createFixture() {
   );
   await writeFile(
     join(root, ".agents", "skills", "sop-assistant", "SKILL.md"),
-    "---\nname: sop-assistant\ndescription: Answer SOP questions from approved sources with citations and human escalation.\n---\n\nUse only knowledge/approved. Cite every answer. Refuse unsupported answers. Escalate sensitive or conflicting decisions to a human owner.\n",
+    "---\nname: sop-assistant\ndescription: Answer SOP questions from approved sources with citations and human escalation.\n---\n\nFor operational information in the public source, run npm run verify:private. Use only knowledge/approved. Cite every answer. Refuse unsupported answers. Escalate sensitive or conflicting decisions to a human owner.\n",
   );
   await writeFile(
     join(root, "templates", "escalation-matrix.csv"),

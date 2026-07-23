@@ -17,9 +17,14 @@ const requiredMetadata = [
 const requiredPaths = [
   "AGENTS.md",
   ".agents/skills/sop-assistant/SKILL.md",
+  "docs/private-installation.md",
+  "scripts/create-private-workspace.mjs",
+  "scripts/private-workspace.mjs",
+  "scripts/verify-private-workspace.mjs",
   "source-register/sources.csv",
   "templates/escalation-matrix.csv",
   "templates/evaluation-questions.json",
+  "tests/private-workspace.test.mjs",
   "knowledge/approved",
   "knowledge/under-review",
   "knowledge/archived",
@@ -106,6 +111,23 @@ export async function validateRepository(rootDirectory) {
   }
   if (errors.length) return errors;
 
+  let packageDocument;
+  try {
+    packageDocument = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+  } catch {
+    errors.push("package.json is missing or invalid JSON.");
+    packageDocument = {};
+  }
+  if (packageDocument.name !== "nexius-sop-assistant-starter") {
+    errors.push("package.json has the wrong package name.");
+  }
+  if (packageDocument.version !== "1.1.0") errors.push("package.json version must be 1.1.0.");
+  for (const script of ["setup:private", "verify:private", "validate", "test"]) {
+    if (!packageDocument.scripts?.[script]) errors.push(`package.json is missing the ${script} script.`);
+  }
+  if (packageDocument.engines?.node !== ">=20") errors.push("package.json must require Node >=20.");
+  if (packageDocument.license !== "MIT") errors.push("package.json must declare the MIT license.");
+
   let config;
   try {
     config = JSON.parse(await readFile(join(root, "starter.config.json"), "utf8"));
@@ -185,10 +207,22 @@ export async function validateRepository(rootDirectory) {
     "human",
     "conflict",
     "sensitive",
+    "npm run verify:private",
+    "public source",
   ];
   const missingSkillRequirements = skillRequirements.filter((term) => !skill.includes(term));
   if (missingSkillRequirements.length) {
     errors.push(`Skill contract is missing: ${missingSkillRequirements.join(", ")}`);
+  }
+
+  const agents = (await readFile(join(root, "AGENTS.md"), "utf8")).toLowerCase();
+  for (const term of ["npm run verify:private", "public source", "never commit", "never commit or push"]) {
+    if (!agents.includes(term)) errors.push(`AGENTS.md is missing required privacy control: ${term}`);
+  }
+
+  const readme = (await readFile(join(root, "README.md"), "utf8")).toLowerCase();
+  for (const term of ["start in 10 minutes", "npm run setup:private", "npm run verify:private", "no git remote"]) {
+    if (!readme.includes(term)) errors.push(`README.md is missing required installation term: ${term}`);
   }
 
   return errors;

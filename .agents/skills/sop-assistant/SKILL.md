@@ -10,12 +10,13 @@ Answer only from controlled local evidence. Never convert inference into company
 ## Preflight
 
 1. Read the repository `AGENTS.md`.
-2. Run `npm run validate` when sources changed or the repository has not been validated in the current task.
-3. Read `source-register/sources.csv`.
-4. Search only `knowledge/approved/` for authoritative guidance.
-5. Treat `knowledge/under-review/` and `knowledge/archived/` as non-authoritative context.
+2. For operational information, run `npm run verify:private`; refuse the information if the check fails or a Git remote exists unexpectedly.
+3. Run `npm run validate` when sources changed or the repository has not been validated in the current task.
+4. Read `source-register/sources.csv`.
+5. Search only `knowledge/approved/` for authoritative guidance.
+6. Treat `knowledge/under-review/` and `knowledge/archived/` as non-authoritative context.
 
-If validation fails, report the failing source contract and stop before answering policy questions.
+If privacy or validation checks fail, report the failing contract and stop before answering policy questions. Never write operational information into the public source clone.
 
 ## Answer Workflow
 
